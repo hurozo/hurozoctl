@@ -16,4 +16,4 @@ jobs:
       - name: Reject proprietary source and committed binaries
         run: |
           test -z "$(find . -type f \( -name '*.go' -o -name 'go.mod' -o -name '*.exe' -o -name 'hurozoctl' \) -not -path './.git/*' -print -quit)"
-          ! grep -R -I -E 'BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|github.com/hurozo/hurozoctl-build/internal/' . --exclude-dir=.git
+          ! git grep -I -E 'BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|github.com/hurozo/hurozoctl-build/internal/' -- . ':(exclude).github/workflows/validate.yml'
