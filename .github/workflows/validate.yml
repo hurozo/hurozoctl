@@ -1,0 +1,19 @@
+name: Validate distribution repository
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  distribution-boundary:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject proprietary source and committed binaries
+        run: |
+          test -z "$(find . -type f \( -name '*.go' -o -name 'go.mod' -o -name '*.exe' -o -name 'hurozoctl' \) -not -path './.git/*' -print -quit)"
+          ! grep -R -I -E 'BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|github.com/hurozo/hurozoctl-build/internal/' . --exclude-dir=.git
