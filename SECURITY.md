@@ -8,5 +8,6 @@ minimal reproduction. Never include customer cloud credentials, administrator
 tokens, signed temporary URLs, or private infrastructure state.
 
 Hurozo signs the checksum manifest for each release. Treat a missing or invalid
-signature, checksum mismatch, or notarization failure as a security incident
-and do not execute the binary.
+signature or checksum mismatch as a security incident and do not execute the
+binary. macOS archives use deterministic ad-hoc code signatures and are not
+Apple-notarized; Windows archives are not Authenticode-signed.
